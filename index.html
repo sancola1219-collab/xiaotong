@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a1813">
+<title>小彤｜穿古装的幼儿园老师</title>
+<meta name="description" content="我是小彤，巨蟹座，幼儿园老师，喜欢古风。进来听一曲，玩三个小游戏。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<section class="hero" id="top">
+  <picture><source media="(max-width: 760px)" srcset="img/hero-m.jpg"><img src="img/hero.jpg" alt="小彤穿着红色绣金古装，托腮坐在古建筑的屋檐下"></picture>
+  <div class="hero-text">
+    <h1>小彤</h1>
+    <div>
+      <p class="lead">白天教小朋友，<br>得空就穿古装。</p>
+      <p class="who">巨蟹座　幼儿园老师</p>
+      <p class="cta"><a class="btn gold" href="#play">去玩游戏</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="split">
+    <article class="reveal">
+      <h2>上课铃响</h2>
+      <p>我是小彤老师。蹲下来跟你一样高，慢慢听你讲昨天看到的那只蜗牛。</p>
+      <p>一天要系很多次鞋带，也会收到很多张画。</p>
+    </article>
+    <article class="reveal">
+      <h2>放学以后</h2>
+      <p>我换上古装，簪好发钗，找一处有老屋檐的地方，等太阳斜下来。</p>
+      <p>喜欢古风，喜欢红色，也喜欢袖子被风吹起来的样子。</p>
+    </article>
+  </div>
+</section>
+
+<section class="sky" id="sky">
+  <div class="sky-in">
+    <div class="sky-text">
+      <h2>巨蟹座，古人叫它什么？</h2>
+      <p>古人看同一片星星，看到的是一只红色的朱雀。巨蟹的中间，正好是朱雀的眼睛。点一点亮着的星。</p>
+      <div class="star-note" id="star-note" aria-live="polite"></div>
+    </div>
+    <svg id="stars" viewBox="0 0 440 520" role="group" aria-label="巨蟹座星图，有三处可以点"></svg>
+  </div>
+</section>
+
+<section class="play" id="play">
+  <h2>三个小游戏</h2>
+  <p class="sub">第一个给大人消气，后两个给小朋友玩。</p>
+
+  <article class="game boss reveal" id="g-boss">
+    <div class="g-head"><h3>打小人：领导大人</h3><p>挑一样家伙，点他。打到他准假为止。</p></div>
+    <div class="court" id="court" role="button" tabindex="0" aria-label="领导大人，点他就打">
+      <p class="boss-say" id="boss-say"></p>
+      <div class="boss-doll" id="boss-doll"></div>
+      <p class="edict" id="edict" hidden><b>准假</b>三天，带薪</p>
+    </div>
+    <div class="g-side">
+      <p class="stat">官威 <b id="boss-hp">100</b></p>
+      <div class="bar"><i id="boss-bar"></i></div>
+      <div class="tools" id="tools">
+        <button type="button" data-t="shoe" aria-pressed="true"><span></span>绣花鞋</button>
+        <button type="button" data-t="fan" aria-pressed="false"><span></span>团扇</button>
+        <button type="button" data-t="pillow" aria-pressed="false"><span></span>大枕头</button>
+      </div>
+      <p class="msg" id="boss-msg" aria-live="polite"></p>
+      <button class="btn" id="boss-reset" type="button">换一位领导</button>
+    </div>
+  </article>
+
+  <div class="kids">
+    <article class="game reveal" id="g-count">
+      <div class="g-head"><h3>点灯笼，数一数</h3><p>点亮每一盏，再选出一共几盏。</p></div>
+      <div class="yard" id="yard"></div>
+      <div class="nums" id="nums"></div>
+      <p class="msg" id="count-msg" aria-live="polite">按下面的按钮开始。</p>
+      <button class="btn red" id="count-go" type="button">开始数灯笼</button>
+    </article>
+    <article class="game reveal" id="g-shadow">
+      <div class="g-head"><h3>影子找朋友</h3><p>看看影子，找出它是谁。</p></div>
+      <div class="screen" id="screen"></div>
+      <div class="picks" id="picks"></div>
+      <p class="msg" id="shadow-msg" aria-live="polite">按下面的按钮开始。</p>
+      <button class="btn red" id="shadow-go" type="button">开始找影子</button>
+    </article>
+  </div>
+</section>
+
+<footer><p class="bye">风起时，袖子先知道。</p><p>小彤</p></footer>
+
+<button class="music" id="music" type="button" aria-label="背景音乐" aria-pressed="false">曲</button>
+<audio id="bgm" src="audio/bgm.mp3?v=2" loop preload="auto"></audio>
+<script src="main.js?v=2" defer></script>
+<script src="games.js?v=2" defer></script>
+</body>
+</html>
