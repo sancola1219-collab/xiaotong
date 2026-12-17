@@ -58,9 +58,9 @@ function say(...ks) { queue = ks; nextSay(); }
 const SC = { i: [8.778, 28.76], g: [8.721, 21.47], d: [8.745, 18.15], a: [8.975, 11.86], b: [8.275, 9.19], t: [8.527, 18.09], n: [8.545, 20.44], m: [8.67, 19.67] };
 const xy = k => [205 + (8.62 - SC[k][0]) * 14.25 * 23, 40 + (28.76 - SC[k][1]) * 22];
 const XIU = {
-  gui: { s: 't', name: '鬼宿', where: '朱雀的眼睛', txt: '四颗星围成一个小方框，古人说它是天的眼睛。我也有一双这样的眼睛，哪个小朋友不开心，一眼就看得出来。', dx: 32, dy: 8, at: 'start' },
-  tuan: { s: 'm', name: '星团', where: '方框中间那一团光', txt: '看着像一小团柳絮，其实是好多好多星星挤在一起，现在叫蜂巢星团。像极了下课铃响的那一刻。', dx: -50, dy: 2, at: 'end' },
-  qian: { s: 'a', name: '蟹钳', where: '巨蟹的钳子', txt: '外面有壳，里面很软。我平常很温柔，可谁要欺负我的小朋友，钳子就举起来了。', dx: -8, dy: 48, at: 'middle' },
+  gui: { s: 't', name: '鬼宿', where: '朱雀的眼睛', verse: '四星方正护微明，<br>一眼先知稚子情。', txt: '鬼宿四颗星围成方框，古人看作天的眼睛。哪个孩子受了委屈，也瞒不过小彤。', dx: 32, dy: 8, at: 'start' },
+  tuan: { s: 'm', name: '星团', where: '方框中间那一团光', verse: '疑是春风吹柳絮，<br>原来千点小星辰。', txt: '远看是一团柳絮，其实是上千颗星挤在一处，今名蜂巢星团。像极了刚下课的院子。', dx: -50, dy: 2, at: 'end' },
+  qian: { s: 'a', name: '蟹钳', where: '巨蟹的钳子', verse: '莫道温柔无铁甲，<br>为谁横剑守疏篱。', txt: '巨蟹壳硬心软。平日温温柔柔，要护着孩子的时候，钳子就举起来了。', dx: -8, dy: 48, at: 'middle' },
 };
 const path = ks => 'M' + ks.map(k => xy(k).map(v => v.toFixed(1)).join(' ')).join('L');
 const sky = $('stars');
@@ -74,7 +74,7 @@ sky.innerHTML = `<path class="line" d="${path(['i', 'g', 'd', 'a'])}"/><path cla
 function star(id, quiet) {
   const c = XIU[id];
   sky.querySelectorAll('.hot').forEach(g => g.classList.toggle('on', g.dataset.x === id));
-  $('star-note').innerHTML = `<b>${c.name}</b><p class="where">${c.where}</p><p>${c.txt}</p>`;
+  $('star-note').innerHTML = `<b>${c.name}</b><p class="where">${c.where}</p><p class="couplet">${c.verse}</p><p>${c.txt}</p>`;
   if (!quiet) chime([{ gui: 587, tuan: 740, qian: 880 }[id]]);
 }
 sky.onclick = e => { const g = e.target.closest('.hot'); if (g) star(g.dataset.x); };
