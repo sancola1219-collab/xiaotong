@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -62,8 +62,9 @@
     <div class="d-text">
       <h2>灯下观剧</h2>
       <p class="couplet">画中日月凭新墨，<br>戏里悲欢是旧人。</p>
-      <p>近来偏爱 AI 漫剧。画法是新的，说的还是相逢与别离。今夜三出，任点一出。</p>
+      <p>近来偏爱 AI 漫剧。画法是新的，说的还是相逢与别离。箱中藏戏<span id="d-total"></span>出，随缘开演，一出终了，又换一出。</p>
       <div class="d-list" id="d-list"></div>
+      <p class="d-more"><button class="btn gold" id="d-rand" type="button">随缘抽一出</button><span id="d-seen"></span></p>
     </div>
     <div class="d-phone">
       <div class="d-segs" id="d-segs" aria-hidden="true"></div>
@@ -134,8 +135,10 @@
 
 <button class="music" id="music" type="button" aria-label="背景音乐" aria-pressed="false">曲</button>
 <audio id="bgm" src="audio/bgm.mp3?v=2" loop preload="auto"></audio>
-<script src="main.js?v=3" defer></script>
-<script src="games.js?v=3" defer></script>
-<script src="drama.js?v=3" defer></script>
+<script src="main.js?v=4" defer></script>
+<script src="games.js?v=4" defer></script>
+<script src="drama.js?v=4" defer></script>
+<script src="plays.js?v=4" defer></script>
+<script src="player.js?v=4" defer></script>
 </body>
 </html>

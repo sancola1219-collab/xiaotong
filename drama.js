@@ -3,10 +3,11 @@ document.querySelectorAll('.jie').forEach(b => {
   b.onclick = () => { const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.parentNode.classList.toggle('open', on); chime([on ? 740 : 587], .08, .3); };
 });
 
-// ===== 灯下观剧：三出竖屏小漫剧，画面和故事都是自己画、自己写的 =====
+// ===== 灯下观剧：画笔和最早的三出。其余在 plays.js，播放在 player.js =====
 const W = 270, HH = 480;
 const rnd = i => { const v = Math.sin((i + 1) * 127.1) * 43758.5453; return v - Math.floor(v); };
-const bg = (a, b) => `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="-20" y="-20" width="310" height="620" fill="url(#g)"/>`;
+let gid = 0;
+const bg = (a, b) => `<defs><linearGradient id="g${++gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="-20" y="-20" width="310" height="620" fill="url(#g${gid})"/>`;
 const at = (x, y, s, body, cls = '') => `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}">${body}</g></g>`;
 const moon = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r * 1.7}" fill="#fff0d8" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffe9bd"/>`;
 const hill = (y, c, d = 0) => `<path d="M-20 ${y + 40}Q${40 + d} ${y - 30} ${110 + d} ${y + 16}T290 ${y - 6}V580H-20z" fill="${c}"/>`;
@@ -47,28 +48,3 @@ const DRAMA = [
     ['人间窗未掩', '听得橹三声', () => bg('#141a38', '#3a3a66') + stars(36) + boat(190, 168, .5, girl(0, 2, 1)) + hill(330, '#20264a') + '<path d="M-20 392H290V580H-20z" fill="#1a2238"/>' + house(112, 420, 1.35) + lamp(222, 372, .9)],
   ] },
 ];
-
-const dr = { d: 0, i: 0, on: false, t: 0, seen: false };
-const dStage = $('d-stage'), dBtn = $('d-play'), HOLD = 5200;
-$('d-list').innerHTML = DRAMA.map((d, i) => `<button type="button" data-i="${i}"><b>${d.t}</b><span>${d.f[0][0]}，${d.f[0][1]}</span></button>`).join('');
-$('d-segs').innerHTML = '<i><b></b></i>'.repeat(4);
-function dShow(d, i) {
-  Object.assign(dr, { d, i }); clearTimeout(dr.t);
-  const [a, b, draw] = DRAMA[d].f[i];
-  dStage.innerHTML = `<svg viewBox="0 44 ${W} ${HH}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${DRAMA[d].t}，第${'一二三四'[i]}幕">${draw()}</svg>`;
-  $('d-cap').innerHTML = `<span>${a}</span><span>${b}</span>`;
-  $('d-name').textContent = `${DRAMA[d].t}　第${'一二三四'[i]}幕`;
-  [...$('d-list').children].forEach((x, k) => x.setAttribute('aria-pressed', k === d));
-  [...$('d-segs').children].forEach((x, k) => { x.className = k < i ? 'past' : ''; if (k === i) { void x.offsetWidth; x.className = dr.on ? 'now' : 'here'; } });
-  if (dr.on) dr.t = setTimeout(dNext, HOLD);
-}
-function dPlay(on) { dr.on = on; dBtn.textContent = on ? '暂停' : '播放'; dShow(dr.d, dr.i); }
-function dNext() {
-  if (dr.i < 3) return dShow(dr.d, dr.i + 1);
-  if (dr.on) { dr.on = false; dBtn.textContent = '重看'; dr.end = true; dShow(dr.d, 3); } else dShow(dr.d, 0);
-}
-dBtn.onclick = () => { if (dr.end) { dr.end = false; dr.i = 0; } dPlay(!dr.on); };
-$('d-list').onclick = e => { const b = e.target.closest('button'); if (!b) return; dr.end = false; dr.d = +b.dataset.i; dr.i = 0; dPlay(true); chime([659, 880], .09, .4); };
-$('d-next').onclick = () => { dr.end = false; dNext(); if (!dr.on && !dr.end) dBtn.textContent = '播放'; };
-$('d-prev').onclick = () => { dr.end = false; if (!dr.on) dBtn.textContent = '播放'; dShow(dr.d, Math.max(0, dr.i - 1)); };
-dShow(0, 0);
